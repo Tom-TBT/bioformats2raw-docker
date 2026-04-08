@@ -4,8 +4,12 @@ ARG BUILD_IMAGE=mambaorg/micromamba
 FROM ${BUILD_IMAGE}
 
 ARG BUILD_ENV=env.yaml
-COPY --chown=$MAMBA_USER:$MAMBA_USER ${BUILD_ENV} /tmp/env.yaml
-RUN micromamba install -y -f /tmp/env.yaml && \
+
+
+COPY --chown=$MAMBA_USER:$MAMBA_USER bioformats2raw-0.11.0-0.tar.bz2 /tmp/bioformats2raw-0.11.0-0.tar.bz2
+
+RUN micromamba install -y -c conda-forge -c ome /tmp/bioformats2raw-0.11.0-0.tar.bz2 openjdk blosc && \
     micromamba clean --all --yes && \
-    rm /tmp/env.yaml
+    rm /tmp/bioformats2raw-0.11.0-0.tar.bz2
+
 ENTRYPOINT ["/usr/local/bin/_entrypoint.sh", "bioformats2raw"]
